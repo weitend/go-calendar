@@ -1,0 +1,5 @@
+REMINDER: 2026/12/14 02:01:54 cmd.go:37: REMINDEEER
+INPUT: 2026/12/14 02:01:59 executor.go:16: abobs
+OUTPUT: 2026/12/14 02:01:59 executor.go:180: Неизвестная команда:
+Введите 'help' для списка команд
+INPUT: 2026/12/14 02:02:07 executor.go:16: exit

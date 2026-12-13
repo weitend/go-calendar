@@ -1,14 +1,25 @@
 package calendar
 
 import (
-	"fmt"
-
 	"github.com/weitend/go-calendar/events"
+	"github.com/weitend/go-calendar/storage"
 )
 
-var eventsMap = make(map[string]events.Event)
+type EventsMap map[string]*events.Event
 
-func AddEvent(key string, e events.Event) {
-	eventsMap[key] = e
-	fmt.Println("Событие добавлено:", e.Title)
+type Calendar struct {
+	calendarEvents EventsMap
+	storage        storage.Store
+	Notification   chan string
+}
+
+func NewCalendar(storage storage.Store) *Calendar {
+	calendarEvents := make(EventsMap)
+	notification := make(chan string)
+
+	return &Calendar{
+		calendarEvents,
+		storage,
+		notification,
+	}
 }
